@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تواصل معنا | مدرسة البقعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo'; background: #f0f2f5; margin: 0; padding: 50px 0; }
+        .contact-container { max-width: 900px; margin: auto; background: white; border-radius: 30px; display: grid; grid-template-columns: 1fr 1.5fr; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .info-side { background: #0f172a; color: white; padding: 40px; }
+        .form-side { padding: 40px; }
+        h2 { font-weight: 900; margin-bottom: 20px; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 700; }
+        input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; font-family: 'Cairo'; }
+        button { background: #d4af37; color: #0f172a; border: none; padding: 15px 30px; border-radius: 10px; font-weight: 900; cursor: pointer; width: 100%; font-size: 1.1rem; }
+        .social-links { margin-top: 30px; display: flex; gap: 15px; }
+        .social-links a { color: #d4af37; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="contact-container">
+        <div class="info-side">
+            <h2>اتصل بنا</h2>
+            <p>نحن هنا للإجابة على استفساراتكم وتلقي ملاحظاتكم.</p>
+            <div style="margin-top: 40px;">
+                <p><i class="fas fa-phone"></i> <span id="dispPhone">06-0000000</span></p>
+                <p><i class="fas fa-envelope"></i> <span id="dispEmail">info@school.com</span></p>
+                <p><i class="fas fa-map-marker-alt"></i> الأردن - البقعة</p>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <div class="form-side">
+            <form action="https://formspree.io/f/mqakvjge" method="POST">
+                <div class="input-group">
+                    <label>الاسم الكامل:</label>
+                    <input type="text" name="name" required placeholder="أدخل اسمك">
+                </div>
+                <div class="input-group">
+                    <label>بريدك الإلكتروني:</label>
+                    <input type="email" name="email" required placeholder="example@gmail.com">
+                </div>
+                <div class="input-group">
+                    <label>الرسالة:</label>
+                    <textarea name="message" rows="5" required placeholder="اكتب استفسارك هنا..."></textarea>
+                </div>
+                <button type="submit">إرسال الرسالة الآن 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // تحميل البيانات من الآدمن
+        window.onload = () => {
+            const data = JSON.parse(localStorage.getItem('baqaa_pro_data')) || {};
+            if(data.phone) document.getElementById('dispPhone').innerText = data.phone;
+            if(data.email) document.getElementById('dispEmail').innerText = data.email;
+        };
+    </script>
+</body>
+</html>
